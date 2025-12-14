@@ -1,0 +1,14 @@
+version: '3.8'
+
+
+services:
+  app:
+    build: .
+    container_name: lab1_app
+    # порт 5000 на локалхост
+    ports:
+      - "5000:5000"
+    # монтую локальну папку, щоб дані не зникали після рестарту
+    volumes:
+      - ./app_data:/app/data
+    restart: always
